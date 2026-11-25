@@ -1,7 +1,7 @@
 {
   "name": "tokencap-context",
-  "version": "2.9.0",
-  "description": "Official TokenCap v2.9.0 Self-Loading Universal Context Layer plugin for OpenAI Codex & AI coding agents.",
+  "version": "3.4.0",
+  "description": "TokenCap context for OpenAI Codex: the project summary in AGENTS.md and the local TokenCap MCP tools.",
   "author": {
     "name": "VanshArora21",
     "url": "https://github.com/vansharora21"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "TokenCap Context",
     "shortDescription": "Self-Loading Universal Context Layer for AI Coding Agents.",
-    "longDescription": "Automatically loads .tokencap/agent/START_HERE.md and context layers for Codex agents. Reduces prompt bloat and prevents unnecessary codebase rescans.",
+    "longDescription": "Uses the TokenCap project summary that Codex loads from AGENTS.md and the local TokenCap MCP tools for task files. Reduces prompt bloat and prevents unnecessary codebase rescans.",
     "developerName": "VanshArora21",
     "category": "Productivity",
     "capabilities": ["context-retrieval", "self-loading"],

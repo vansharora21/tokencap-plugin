@@ -1,6 +1,6 @@
 {
   "name": "tokencap",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Local codebase context for Claude Code. Connects TokenCap's MCP tools and adds skills for task context, impact analysis, architecture rules, change review, security scans and session handoff. Requires the TokenCap CLI (npm install -g tokencap).",
   "author": {
     "name": "VanshArora21",

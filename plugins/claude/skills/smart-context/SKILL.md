@@ -18,20 +18,21 @@ This skill provides deep, token-optimized context retrieval for Claude Code by c
    ```bash
    tokencap make
    ```
-   Then read `.tokencap/agent/START_HERE.md` and `.tokencap/agent/allowed-context.json` before scanning the repository broadly.
+   The project summary (`.tokencap/PROJECT.md`) is loaded at session start through the `@.tokencap/PROJECT.md` line `make` adds to `CLAUDE.md`. If it is already in context, do not open any TokenCap file; read `.tokencap/PROJECT.md` once only when it is missing.
 
-2. Execute query via CLI:
-   ```bash
-   tokencap ask "<question>"
-   tokencap ask brain <topic>
-   ```
-   Or call local TokenCap MCP tools:
+2. Ask the local TokenCap MCP tools first; their answers arrive in the chat:
    - `tokencap_search` - Multi-source ranked search across clusters, files, constitution rules, and graph nodes
    - `tokencap_files` - Locate relevant files ranked by relevance, graph connectivity, recency, and risk
    - `tokencap_overview` - High-level repo summary and cluster status
    - `tokencap_cluster` - Deep dive into a specific domain cluster
    - `tokencap_dependencies` - Upstream/downstream dependency walk for a target
    - `tokencap_constitution` - Retrieve governing architecture and security rules
+
+   Without MCP, the CLI writes the same answers to files:
+   ```bash
+   tokencap ask "<question>"     # writes .tokencap/context.md
+   tokencap ask brain <topic>
+   ```
 
 3. TokenCap automatically runs multi-source relevance scoring across:
    - **Knowledge Graph** (caller / callee edges)

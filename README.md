@@ -1,6 +1,6 @@
 # TokenCap Host Plugins (`tokencap-plugin`)
 
-Official host plugin integrations for **TokenCap v2.9.0** (Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity).
+Official host plugin integrations for **TokenCap v3.4.0** (Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity).
 
 Stop teaching every AI your codebase. TokenCap host plugins connect your favorite AI coding agents directly to TokenCap's **Self-Loading Universal Context Layer** and **Local MCP Server**.
 
@@ -81,7 +81,7 @@ codex plugin add tokencap-context@tokencap-official
 
 1. **Zero Egress & Local Intelligence**: TokenCap executes entirely locally (`tokencap make`), emitting localized structured context in `.tokencap/`.
 2. **Auto-Wired MCP Protocol**: The Claude Code plugin automatically wires `.mcp.json` to the local `tokencap serve --mcp` process on startup.
-3. **Self-Loading Context Layer**: Agents load `.tokencap/agent/START_HERE.md` and consult `allowed-context.json` to instantly target relevant code without costly full-repository crawling.
+3. **Summary at session start**: `tokencap make` puts the project summary (`.tokencap/PROJECT.md`) where the host loads it, through an import in `CLAUDE.md` or a section of `AGENTS.md`. Agents then ask the MCP tools (`tokencap_files`, `tokencap_search`, `tokencap_impact`) for the files a task needs instead of crawling the repository.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: tokencap-context
-description: Universal Self-Loading Context Layer for OpenAI Codex. Prevents full repo rescans by consuming local TokenCap v2.9.0 intelligence.
+description: TokenCap context for OpenAI Codex. Prevents full repo rescans by using the project summary in AGENTS.md and the local TokenCap MCP tools (TokenCap v3.4).
 ---
 
 # TokenCap Context Skill for Codex
@@ -9,14 +9,10 @@ Equips Codex agents with TokenCap's Self-Loading Universal Context Layer to elim
 
 ## Usage Protocol
 
-1. **Self-Loading Entry Point**:
-   Before initiating broad file searches, read:
-   ```markdown
-   .tokencap/agent/START_HERE.md
-   ```
-   If `.tokencap/` is missing, run `tokencap make` first. After substantial repository drift, run `tokencap make --rebuild`.
-2. **File Routing & Task Context**:
-   Consult `.tokencap/agent/allowed-context.json` to find the exact files relevant to the active task.
+1. **Project summary**:
+   `tokencap make` puts the project summary in a marked section of `AGENTS.md`, which Codex loads at session start, so it is already in context. If `.tokencap/` is missing, run `tokencap make` first. After substantial repository drift, run `tokencap make --rebuild`.
+2. **Files for the task**:
+   Call the TokenCap MCP tool `tokencap_files` with the task; it returns the files to read, ranked, in the chat. Without MCP, `tokencap ask "<task>"` writes the same list to `.tokencap/context.md`.
 3. **Deep Queries & Architecture**:
    - Query targeted logic: `tokencap ask "<question>"`
    - Check risk & blast radius: `tokencap ask impact <file>:<symbol>`

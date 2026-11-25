@@ -26,7 +26,7 @@ Turns a finished session into a small, redacted handoff that the next agent can 
    tokencap serve session save --approve <session-id>
    tokencap serve session save --reject <session-id>
    ```
-   Captures stay in `.tokencap/memory/inbound/` until explicitly approved. Do not approve on the user's behalf without being asked; approval is what makes a capture durable project memory.
+   Captures stay staged (in `.tokencap/data/state.json`) until explicitly approved. Do not approve on the user's behalf without being asked; approval is what makes a capture durable project memory.
 
 3. **Read or Export Approved Sessions**:
    ```bash
@@ -34,4 +34,4 @@ Turns a finished session into a small, redacted handoff that the next agent can 
    tokencap serve session handoff
    ```
 
-4. The next agent starts at `.tokencap/agent/START_HERE.md`; approved sessions surface in `.tokencap/memory/current.md` and `tokencap_overview`.
+4. The next agent starts from the project summary its host loads at session start (`.tokencap/PROJECT.md`): approved decisions become memory records there, and the latest approved session is included. `tokencap_overview` returns the same summary.
