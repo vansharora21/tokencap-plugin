@@ -42,7 +42,7 @@ The skills:
 
 ## Benchmark
 
-On 100 real commits from 9 open-source repositories in 7 languages, a TokenCap pack used a median of 18.4x fewer tokens than reading every file that matches a task keyword, and held the files each commit changed 89% of the time. On small repositories the saving is small. Method and limits: https://tokencap.vansharora.app/benchmarks
+On 100 real commits from 9 open-source repositories in 7 languages, a TokenCap pack used a median of 18.4x fewer tokens than reading every file that matches a task keyword, and held the files each commit changed 89% of the time. On small repositories the saving is small. Method and limits: https://www.tokencap.tech/benchmarks
 
 ## Privacy
 
@@ -50,6 +50,6 @@ Everything runs locally. TokenCap does not call any network service, needs no AP
 
 ## Links
 
-- Website and docs: https://tokencap.vansharora.app
+- Website and docs: https://www.tokencap.tech
 - npm package: https://www.npmjs.com/package/tokencap
 - License: MIT
