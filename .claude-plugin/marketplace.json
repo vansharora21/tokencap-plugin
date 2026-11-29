@@ -11,7 +11,7 @@
       "name": "tokencap",
       "source": "./plugins/claude",
       "description": "Local codebase context and MCP tools for Claude Code.",
-      "version": "3.3.0"
+      "version": "3.4.0"
     }
   ]
 }
